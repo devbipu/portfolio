@@ -2,12 +2,15 @@
 import type { PropType } from 'vue'
 import type { ServiceClosing } from '~/types/Service'
 
-defineProps({
+const props = defineProps({
   closing: {
     type: Object as PropType<ServiceClosing>,
     required: true,
   },
 })
+
+// Same rule as the hero: hire takes the filled button, "discuss" steps down.
+const primaryIsOutlined = computed(() => !!props.closing.hireCta)
 
 // The second CTA is a different channel rather than a second link to the same
 // form - and it reads the number from app config so it is never duplicated in
@@ -36,7 +39,21 @@ const { whatsapp } = useAppConfig()
       </p>
 
       <div class="flex flex-col items-center gap-3 sm:flex-row sm:gap-2">
-        <SpotlightButton v-if="closing.primaryCta">
+        <SpotlightButton v-if="closing.hireCta">
+          <NuxtLink
+            class="white-gradient relative flex items-center justify-center gap-2 transition-all duration-200"
+            :to="closing.hireCta.to"
+          >
+            {{ closing.hireCta.label }}
+            <UIcon
+              name="lucide:handshake"
+              class="size-5 text-white/80"
+              aria-hidden="true"
+            />
+          </NuxtLink>
+        </SpotlightButton>
+
+        <SpotlightButton v-if="closing.primaryCta && !primaryIsOutlined">
           <NuxtLink
             class="white-gradient relative flex items-center justify-center gap-2 transition-all duration-200"
             :to="closing.primaryCta.to"
@@ -49,6 +66,19 @@ const { whatsapp } = useAppConfig()
             />
           </NuxtLink>
         </SpotlightButton>
+
+        <NuxtLink
+          v-else-if="closing.primaryCta"
+          :to="closing.primaryCta.to"
+          class="flex items-center gap-2 rounded-md border border-white/10 px-6 py-2 text-sm text-muted transition-colors duration-300 hover:border-white/20 hover:text-main"
+        >
+          {{ closing.primaryCta.label }}
+          <UIcon
+            name="heroicons-envelope"
+            class="size-4"
+            aria-hidden="true"
+          />
+        </NuxtLink>
 
         <NuxtLink
           v-if="whatsapp"

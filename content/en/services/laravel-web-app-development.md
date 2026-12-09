@@ -338,4 +338,10 @@ faq:
         Ongoing maintenance, monitoring, updates and new features can be
         arranged separately. If you would rather take it in-house, the
         documentation and tests are there so your team can.
+    - title: Do you handle the domain, DNS and server setup?
+      answer: >-
+        Yes. Domain registration or transfer, DNS and email records, Linux VPS
+        provisioning and hardening, Nginx, SSL, deployment, automated backups
+        and basic monitoring are all part of what I can take on. Accounts are
+        opened in your name, so the infrastructure stays yours.
 ---

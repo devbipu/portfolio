@@ -23,6 +23,9 @@ hero:
     - Self-hosted
     - Built around your workflow
     - No mandatory monthly subscription
+  hireCta:
+    label: Hire me for this
+    to: /contact?subject=Lawn%20Care%20Business%20Manager
   primaryCta:
     label: Discuss your business
     to: /contact
@@ -237,6 +240,9 @@ closing:
     Tell me how you currently manage your business. I will help identify what
     can be automated, what should stay simple, and what kind of application
     would actually make sense for you.
+  hireCta:
+    label: Hire me for this
+    to: /contact?subject=Lawn%20Care%20Business%20Manager
   primaryCta:
     label: Discuss your business
     to: /contact
@@ -283,4 +289,10 @@ faq:
         No. Instead of subscribing to a generic platform, this is custom
         software developed around your business workflow, which you can then
         run on your own infrastructure.
+    - title: Do you handle the domain, DNS and server setup?
+      answer: >-
+        Yes. I can register or point the domain, set up DNS and email records,
+        provision and harden the Linux VPS, configure Nginx and SSL, and set up
+        deployment, backups and monitoring - so the application is live without
+        you needing to find a second person for the server side.
 ---

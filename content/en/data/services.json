@@ -1,6 +1,6 @@
 {
   "title": "What I build",
-  "subtitle": "Business software built around your workflow, with no mandatory monthly subscription",
+  "subtitle": "Built, deployed and kept running - how I help businesses ship software that pays for itself",
   "services": [
     {
       "title": "Lawn Care Business Manager",
@@ -12,12 +12,22 @@
         "Online estimate requests, quotes and follow-up tracking",
         "Recurring service schedules and crew day sheets",
         "Mobile-friendly interface for crews in the field",
-        "Invoicing, payment status and customer notifications"
+        "Invoicing, payment status and customer notifications",
+        "Domain, DNS, SSL and server setup, deployed and live"
       ],
-      "stack": ["Laravel", "Vue.js", "Nuxt.js", "MySQL", "Tailwind CSS"],
+      "stack": [
+        "Laravel",
+        "Vue.js",
+        "Nuxt.js",
+        "MySQL",
+        "Tailwind CSS",
+        "Linux VPS",
+        "Nginx"
+      ],
       "startingAt": "",
       "timeline": "4-10 weeks",
-      "featured": true
+      "featured": true,
+      "hire": true
     },
     {
       "title": "Laravel Web Apps & SaaS",
@@ -30,9 +40,20 @@
         "REST or GraphQL API for web and mobile clients",
         "Admin dashboard with the reports you actually read",
         "Queues, scheduled jobs and third-party integrations",
-        "Automated tests and a repeatable deployment pipeline"
+        "Automated tests and a repeatable deployment pipeline",
+        "Server provisioning, domain, DNS, SSL and backups"
       ],
-      "stack": ["Laravel", "PHP", "MySQL", "Redis", "Inertia.js", "Tailwind CSS"],
+      "stack": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Inertia.js",
+        "Tailwind CSS",
+        "Linux VPS",
+        "Nginx",
+        "Docker"
+      ],
       "startingAt": "",
       "timeline": "6-16 weeks"
     },
@@ -46,9 +67,19 @@
         "Reusable component library and design tokens",
         "Auth flows, state management and API integration",
         "Accessible, responsive layouts down to mobile",
-        "Core Web Vitals measured and tuned before handover"
+        "Core Web Vitals measured and tuned before handover",
+        "Hosting, domain, DNS and SSL configured and deployed"
       ],
-      "stack": ["Vue 3", "Nuxt.js", "TypeScript", "Pinia", "Tailwind CSS", "Vite"],
+      "stack": [
+        "Vue 3",
+        "Nuxt.js",
+        "TypeScript",
+        "Pinia",
+        "Tailwind CSS",
+        "Vite",
+        "Linux VPS",
+        "Nginx"
+      ],
       "startingAt": "",
       "timeline": "3-10 weeks"
     },
@@ -62,9 +93,19 @@
         "Editable pages and reusable blocks your team controls",
         "WooCommerce storefront, checkout and payment setup",
         "On-page SEO, structured data and analytics wired up",
-        "Speed, backups, security hardening and update routine"
+        "Speed, backups, security hardening and update routine",
+        "Domain, DNS, email routing, hosting and SSL set up for you"
       ],
-      "stack": ["WordPress", "PHP", "WooCommerce", "ACF", "MySQL", "Tailwind CSS"],
+      "stack": [
+        "WordPress",
+        "PHP",
+        "WooCommerce",
+        "ACF",
+        "MySQL",
+        "Tailwind CSS",
+        "Linux VPS",
+        "Nginx"
+      ],
       "startingAt": "",
       "timeline": "2-6 weeks"
     }

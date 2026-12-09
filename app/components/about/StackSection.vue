@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from "vue";
-import type { Stack } from "~/data/stack";
+import type { Stack } from "~/types/Stack";
 
 defineProps({
   stack: {

@@ -14,6 +14,11 @@ export type Service = {
   startingAt?: string
   timeline?: string
   featured?: boolean
+  // Turns on a direct 'hire me' action on the listing card, pointed at the
+  // contact form with this service's title prefilled as the subject. The
+  // label is an i18n string rather than content, so it cannot drift away from
+  // the same button on the detail page.
+  hire?: boolean
 }
 
 export type Services = {
@@ -31,6 +36,9 @@ export type ServiceHero = {
   headline: string
   subline: string
   highlights?: string[]
+  // When present this is the emphasised action and `primaryCta` steps down to
+  // the outlined style, so the hero never shows two competing filled buttons.
+  hireCta?: ServiceCta
   primaryCta?: ServiceCta
   secondaryCta?: ServiceCta
 }
@@ -107,6 +115,8 @@ export type ServicePricing = ServiceSection & {
 
 export type ServiceClosing = ServiceSection & {
   copy: string
+  // Same precedence as the hero: hire leads, primaryCta steps down.
+  hireCta?: ServiceCta
   primaryCta?: ServiceCta
   secondaryCta?: ServiceCta
 }

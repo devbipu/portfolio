@@ -1,21 +1,33 @@
 <script setup lang="ts">
+import type { Project } from '~/types/Project'
+
 const { locale } = useI18n()
 
 const { data: projects } = await useAsyncData(
   'projects',
   () =>
-    queryContent('/projects').locale(locale.value).sort({ release: -1 }).find(),
+    queryContent<Project>('/projects')
+      .locale(locale.value)
+      .sort({ release: -1 })
+      .find(),
   {
     watch: [locale],
   },
 )
 
-const projectModal = reactive({
-  status: false,
-  data: {},
-})
+const featured = computed(
+  () => projects.value?.filter(project => project.featured) ?? [],
+)
 
-console.log(projectModal)
+// Same shared modal the /works grid uses, so a project reads identically
+// wherever it is opened from.
+const selected = ref<Project | null>(null)
+const open = ref(false)
+
+function select(project: Project) {
+  selected.value = project
+  open.value = true
+}
 </script>
 
 <template>
@@ -24,18 +36,13 @@ console.log(projectModal)
       {{ $t('navigation.works') }}
     </h3>
     <div class="flex w-full flex-col gap-4">
-      <div
-        v-for="project in projects?.filter((work) => work.featured)"
+      <button
+        v-for="project in featured"
         :key="project.name"
-        role="button"
-        @click="
-          () => {
-            projectModal.status = true
-            projectModal.data = project
-          }
-        "
-        class="flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 hover:bg-secondary hover:text-main"
-        :aria-label="'go to ' + project.name + ' project website'"
+        type="button"
+        class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-left hover:bg-secondary hover:text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        :aria-label="`${project.name} - ${$t('works.open_details')}`"
+        @click="select(project)"
       >
         <span class="whitespace-nowrap">
           {{ project.name }}
@@ -48,111 +55,20 @@ console.log(projectModal)
               : project.release
           }}
         </span>
-      </div>
+      </button>
     </div>
-    <div @click="useRouter().push('/works')">
+    <NuxtLink to="/works">
       <span
         class="font-newsreader italic text-white-shadow cursor-pointer text-sm"
       >
         {{ $t('global.see_more') }}
       </span>
-    </div>
-    <UModal
-      v-model="projectModal.status"
-      :ui="{
-        width: 'sm:max-w-7xl w-[48rem]',
-      }"
-      :transition="false"
-    >
-      <UCard
-        :ui="{
-          ring: '',
-          divide: 'divide-y divide-gray-100 dark:divide-gray-800',
-        }"
-      >
-        <template #header>
-          <div class="flex items-center justify-between">
-            <div>
-              <h5
-                class="text-xl font-normal leading-6 text-gray-900 dark:text-white"
-              >
-                Project Name: {{ projectModal.data?.name }}
-              </h5>
-              <h6 class="text-muted" v-if="projectModal.data?.role">
-                My Role: {{ projectModal.data?.role }}
-              </h6>
-            </div>
+    </NuxtLink>
 
-            <UButton
-              color="gray"
-              variant="ghost"
-              icon="i-heroicons-x-mark-20-solid"
-              class="-my-1"
-              @click="projectModal.status = false"
-            />
-          </div>
-        </template>
-
-        <div>
-          <UCarousel
-            ref="carouselRef"
-            arrows
-            v-slot="{ item }"
-            :items="[projectModal.data?.image]"
-            :ui="{ item: 'basis-full' }"
-            class="rounded-lg overflow-hidden"
-            indicators
-          >
-            <img :src="item" class="w-full" draggable="false" />
-          </UCarousel>
-          <div class="mt-4">
-            <div class="flex items-center flex-wrap justify-start gap-4">
-              <AboutStackItem
-                size="size-6"
-                btnCSS="p-4"
-                v-for="item in projectModal.data?.stacks"
-                :key="item.name"
-                :item
-              />
-            </div>
-          </div>
-          <div class="mt-4">
-            <ContentQuery
-              v-slot="{ data }"
-              :path="projectModal.data?._path"
-              :locale="locale"
-              find="one"
-            >
-              <template v-if="data.body.children.length > 0">
-                <ContentRenderer :value="data"> </ContentRenderer>
-              </template>
-            </ContentQuery>
-          </div>
-        </div>
-
-        <template #footer>
-          <div class="flex items-center justify-end">
-            <UTooltip :text="$t('global.email')" :shortcuts="['⌘', 'O']">
-              <SpotlightButton>
-                <NuxtLink
-                  class="white-gradient relative flex items-center justify-center gap-2 transition-all duration-200"
-                  to="/contact"
-                >
-                  {{ $t('global.preview') }}
-                  <UIcon
-                    name="heroicons-arrow-top-right-on-square"
-                    class="size-5 text-white/80"
-                    aria-hidden="true"
-                  />
-                </NuxtLink>
-              </SpotlightButton>
-            </UTooltip>
-          </div>
-        </template>
-
-        <!-- <Placeholder class="h-32" /> -->
-      </UCard>
-    </UModal>
+    <ProjectModal
+      v-model:open="open"
+      :project="selected"
+    />
   </div>
 </template>
 

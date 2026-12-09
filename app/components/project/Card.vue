@@ -1,22 +1,28 @@
 <script setup lang="ts">
-import type { PropType } from "vue";
-import type { Project } from "~/data/projects";
+import type { PropType } from 'vue'
+import type { Project } from '~/types/Project'
 
 defineProps({
   project: {
     type: Object as PropType<Project>,
     required: true,
   },
-});
-const img = useImage();
+})
+
+// The card no longer navigates anywhere itself. It asks the owning page to
+// open the shared detail modal, which is what makes the external site one
+// deliberate click inside the modal rather than the card's only behaviour.
+const emit = defineEmits<{ select: [project: Project] }>()
+
+const img = useImage()
 </script>
 
 <template>
-  <NuxtLink
-    :aria-label="project.name + ' project link'"
-    :to="project.link"
-    target="_blank"
-    class="group relative flex cursor-pointer flex-col gap-1 rounded-lg border border-white/10 bg-zinc-900/80 p-1 shadow-2xl shadow-zinc-950/50 backdrop-blur-sm"
+  <button
+    type="button"
+    :aria-label="`${project.name} - ${$t('works.open_details')}`"
+    class="group relative flex w-full cursor-pointer flex-col gap-1 rounded-lg border border-white/10 bg-zinc-900/80 p-1 text-left shadow-2xl shadow-zinc-950/50 backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+    @click="emit('select', project)"
   >
     <div class="flex gap-1 px-1 py-[2px]">
       <div
@@ -34,9 +40,8 @@ const img = useImage();
         :placeholder="img(`${project.image}`)"
         width="1536"
         :alt="project.name + ' project image'"
-        class="h-full rounded-lg object-cover transition-all duration-300 hover:scale-105"
+        class="h-full rounded-lg object-cover transition-all duration-300 group-hover:scale-105"
         :src="project.image"
-        :aria-label="project.name + ' project image'"
       />
     </div>
     <div class="absolute bottom-0 flex w-full justify-center">
@@ -46,8 +51,8 @@ const img = useImage();
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <component
-              :is="project.logo"
-              v-if="project.name !== 'Sekoïa'"
+              :is="project.stacks?.[0]?.logo"
+              v-if="project.stacks?.[0]?.logo"
               :alt="project.name + ' logo'"
               :aria-label="project.name + ' logo'"
               :font-controlled="false"
@@ -69,12 +74,15 @@ const img = useImage();
             </div>
           </div>
           <div
-            class="flex items-center justify-center rounded-full border border-transparent p-1 shadow-md backdrop-blur-md transition-all duration-500 group-hover:-rotate-45 group-hover:border-white/10"
+            class="flex items-center justify-center rounded-full border border-transparent p-1 shadow-md backdrop-blur-md transition-all duration-500 group-hover:border-white/10"
           >
-            <UIcon name="i-heroicons-arrow-right" class="size-3 text-white" />
+            <UIcon
+              name="i-heroicons-plus"
+              class="size-3 text-white transition-transform duration-500 group-hover:rotate-90"
+            />
           </div>
         </div>
       </div>
     </div>
-  </NuxtLink>
+  </button>
 </template>

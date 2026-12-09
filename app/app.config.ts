@@ -6,8 +6,8 @@ const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}`
 
 export default defineAppConfig({
   appName: 'Top Rated Full Stack PHP JavaScript Developer - Biplob Shaha',
-  appDescription: `Full-Stack Laravel & Vue.js Developer with 5+ years of experience specializing in PHP, Laravel, CodeIgniter, and JavaScript frameworks like Vue.js and Nuxt.js. Passionate about creating efficient, user-friendly applications.`,
-  profilePicture: '/assets/devbipu-photo.png',
+  appDescription: `Full-Stack Laravel & Vue.js Developer with 5+ years of experience in PHP, Laravel, CodeIgniter, Vue.js and Nuxt.js - and the deployment side too: domains, DNS, hosting, Linux VPS setup and management, SSL and backups. One developer from first commit to live site.`,
+  profilePicture: '/assets/devbipu-photo.jpg',
   footerName: 'devbipu',
   email: 'devbipu@gmail.com',
   twitterUsername: 'developerbipu',

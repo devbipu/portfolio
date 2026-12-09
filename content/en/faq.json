@@ -7,7 +7,19 @@
       "questions": [
         {
           "title": "What services do you offer?",
-          "answer": "I offer a range of services including web design, web development, webapp development and existing website/webapp fixing & customization"
+          "answer": "I cover a project end to end: web design, web development, web application development, and fixing or customising an existing site or app - plus the deployment side most developers hand off. That means registering and pointing your domain, DNS and email records, choosing hosting, setting up and managing a Linux VPS, SSL, deployment and backups."
+        },
+        {
+          "title": "Can you handle the domain, DNS and hosting too?",
+          "answer": "Yes. I can register or point a domain, configure DNS and email routing, recommend and set up hosting, and get the application deployed with SSL. The accounts are opened in your name and stay yours, so you are never locked out of your own infrastructure."
+        },
+        {
+          "title": "Do you manage servers and VPS after launch?",
+          "answer": "Yes. I provision and harden Linux servers, configure Nginx or Apache, set up deployment, automated backups and basic monitoring. Ongoing server management and maintenance is available separately after launch - it is an option, not a condition of the build."
+        },
+        {
+          "title": "Where will my site or application be hosted?",
+          "answer": "Wherever suits the project and your budget - shared hosting for a small site, a VPS for anything that needs room to grow. I will tell you what the project actually needs rather than push you to a particular provider, and the hosting account is yours."
         },
         {
           "title": "Can you teach me how to make a website?",

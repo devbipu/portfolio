@@ -10,5 +10,7 @@
   "example_workflow": "Example workflow",
   "possible_features": "Possible features",
   "other_businesses": "Other service businesses",
-  "message_whatsapp": "Message on WhatsApp"
+  "message_whatsapp": "Message on WhatsApp",
+  "hire": "Hire me for this",
+  "hire_aria": "Hire me to build"
 }

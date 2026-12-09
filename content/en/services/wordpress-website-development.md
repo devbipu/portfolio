@@ -328,4 +328,10 @@ faq:
         Yes - updates, backups, monitoring and small content or feature changes
         can be arranged on an ongoing basis. If you would rather handle it
         in-house, the routine is documented so your team can.
+    - title: Do you handle the domain, DNS and server setup?
+      answer: >-
+        Yes. Domain registration or transfer, DNS and email routing, hosting or
+        a Linux VPS, SSL, deployment and backups are all covered. As with
+        hosting, every account is opened in your name and stays under your
+        control.
 ---

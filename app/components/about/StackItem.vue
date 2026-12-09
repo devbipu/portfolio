@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
-import type { Stack } from '~/data/stack'
+import { NuxtLink } from '#components'
+import type { Stack } from '~/types/Stack'
 
-defineProps({
+const props = defineProps({
   item: {
     type: Object as PropType<Stack>,
     required: true,
@@ -18,27 +19,55 @@ defineProps({
     required: false,
   },
 })
+
+// Brand SVGs carry their own colours only in the *-color variants; the rest
+// are monochrome and inherit text-main. Guarded against a missing logo so an
+// icon-only tile cannot throw on .includes().
+const coloured = computed(() => !!props.item.logo?.includes('Color'))
+
+// A tile with neither a logo nor an icon would render an empty box, so it
+// falls back to a neutral mark rather than nothing.
+const icon = computed(() => props.item.icon ?? 'lucide:circle-dot')
+
+// Only real destinations become links. A capability tile - "Domains & DNS" -
+// has nowhere honest to point, so it renders as a plain tile instead of a
+// link to somebody else's homepage.
+const isLink = computed(() => !!props.item.link)
 </script>
 
 <template>
   <UTooltip :text="item.name">
-    <SpotlightCard white :class="btnCSS" data-animate>
-      <NuxtLink
+    <SpotlightCard
+      white
+      :class="btnCSS"
+      data-animate
+    >
+      <component
+        :is="isLink ? NuxtLink : 'div'"
         :to="item.link"
-        target="_blank"
-        :aria-label="item.name + ' link'"
+        :target="isLink ? '_blank' : undefined"
+        :rel="isLink ? 'noopener noreferrer' : undefined"
+        :aria-label="isLink ? item.name + ' link' : item.name"
         class="flex gap-2"
       >
         <component
           :is="item.logo"
+          v-if="item.logo"
           class="text-main"
-          :class="[size, item.logo.includes('Color') ? '' : 'text-main']"
+          :class="[size, coloured ? '' : 'text-main']"
           :font-controlled="false"
           :alt="item.name + ' logo'"
-          :filled="item.logo.includes('Color')"
+          :filled="coloured"
           :aria-label="item.name + ' logo'"
         />
-      </NuxtLink>
+        <UIcon
+          v-else
+          :name="icon"
+          :class="size"
+          class="text-main"
+          :aria-label="item.name"
+        />
+      </component>
     </SpotlightCard>
   </UTooltip>
 </template>

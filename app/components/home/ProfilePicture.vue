@@ -12,8 +12,8 @@ const { profilePicture } = useAppConfig()
           width="180"
           :src="profilePicture"
           class="size-36 rounded-full border-2 border-gray-800/30 object-cover"
-          alt="Hugo Richard Profile Picture"
-          aria-label="Hugo Richard Profile Picture"
+          alt="Biplob Shaha Profile Picture"
+          aria-label="Biplob Shaha Profile Picture"
         />
       </div>
     </SpotlightButton>

@@ -1,5 +1,5 @@
 {
-  "app_description": "Full-Stack Laravel & Vue.js Developer with 5+ years of experience specializing in PHP, Laravel, CodeIgniter, and JavaScript frameworks like Vue.js and Nuxt.js. Passionate about creating efficient, user-friendly applications.",
+  "app_description": "Full-Stack Laravel & Vue.js Developer with 5+ years of experience in PHP, Laravel, CodeIgniter, Vue.js and Nuxt.js - and the deployment side too: domains, DNS, hosting, Linux VPS setup and management, SSL and backups. One developer from first commit to live site.",
   "copied_to_clipboard": "Copied to clipboard",
   "article_link_copied": "Article link copied to clipboard",
   "email_copied": "Email copied to clipboard",
@@ -19,5 +19,6 @@
   "meeting": "Schedule a meeting",
   "available": "Available for new opportunities",
   "unavailable": "Currently working on other awesome projects",
-  "all_rights_reserved": "All rights reserved"
+  "all_rights_reserved": "All rights reserved",
+  "close": "Close"
 }

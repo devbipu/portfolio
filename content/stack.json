@@ -25,21 +25,45 @@
       "link": "https://tailwindcss.com/",
       "logo": "SvgoTailwindColor"
     },
-
     {
       "name": "MySQL",
       "link": "https://www.mysql.com/",
       "logo": "SvgoMysql"
     },
     {
-      "name": "Postgressql",
-      "link": "https://www.mysql.com/",
+      "name": "PostgreSQL",
+      "link": "https://www.postgresql.org/",
       "logo": "SvgoPostgresql"
     },
     {
       "name": "JavaScript",
       "link": "https://www.javascript.com/",
       "logo": "SvgoJavascript"
+    },
+    {
+      "name": "Docker",
+      "link": "https://www.docker.com/",
+      "logo": "SvgoDockerColor"
+    },
+    {
+      "name": "Linux VPS administration",
+      "icon": "lucide:server"
+    },
+    {
+      "name": "Nginx & Apache",
+      "icon": "lucide:server-cog"
+    },
+    {
+      "name": "Domains & DNS",
+      "icon": "lucide:globe"
+    },
+    {
+      "name": "SSL certificates & HTTPS",
+      "icon": "lucide:shield-check"
+    },
+    {
+      "name": "Deployment, backups & monitoring",
+      "icon": "lucide:rocket"
     }
   ]
 }

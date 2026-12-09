@@ -2,12 +2,17 @@
 import type { PropType } from 'vue'
 import type { ServiceHero } from '~/types/Service'
 
-defineProps({
+const props = defineProps({
   hero: {
     type: Object as PropType<ServiceHero>,
     required: true,
   },
 })
+
+// Only one filled button in the row. When a hire CTA is present it takes that
+// slot and "discuss" steps down to the outlined style, so the two never
+// compete for the same emphasis.
+const primaryIsOutlined = computed(() => !!props.hero.hireCta)
 </script>
 
 <template>
@@ -36,10 +41,24 @@ defineProps({
       </p>
 
       <div
-        v-if="hero.primaryCta || hero.secondaryCta"
+        v-if="hero.hireCta || hero.primaryCta || hero.secondaryCta"
         class="flex flex-col items-center gap-3 sm:flex-row sm:gap-2"
       >
-        <SpotlightButton v-if="hero.primaryCta">
+        <SpotlightButton v-if="hero.hireCta">
+          <NuxtLink
+            class="white-gradient relative flex items-center justify-center gap-2 transition-all duration-200"
+            :to="hero.hireCta.to"
+          >
+            {{ hero.hireCta.label }}
+            <UIcon
+              name="lucide:handshake"
+              class="size-5 text-white/80"
+              aria-hidden="true"
+            />
+          </NuxtLink>
+        </SpotlightButton>
+
+        <SpotlightButton v-if="hero.primaryCta && !primaryIsOutlined">
           <NuxtLink
             class="white-gradient relative flex items-center justify-center gap-2 transition-all duration-200"
             :to="hero.primaryCta.to"
@@ -52,6 +71,19 @@ defineProps({
             />
           </NuxtLink>
         </SpotlightButton>
+
+        <NuxtLink
+          v-else-if="hero.primaryCta"
+          :to="hero.primaryCta.to"
+          class="group flex items-center gap-1.5 rounded-md border border-white/10 px-6 py-2 text-sm text-muted transition-colors duration-300 hover:border-white/20 hover:text-main"
+        >
+          {{ hero.primaryCta.label }}
+          <UIcon
+            name="heroicons-envelope"
+            class="size-4"
+            aria-hidden="true"
+          />
+        </NuxtLink>
 
         <NuxtLink
           v-if="hero.secondaryCta"

@@ -3,12 +3,33 @@ import type { ContactEmail } from '~/types/ContactEmail'
 
 const appConfig = useAppConfig()
 const { t } = useI18n()
+const route = useRoute()
+
+// A "Hire me for this" button elsewhere on the site lands here with the
+// service already named, so the enquiry arrives labelled instead of blank.
+// Still an ordinary editable field - the visitor can change or clear it.
+function subjectFromQuery() {
+  const value = route.query.subject
+  const raw = Array.isArray(value) ? value[0] : value
+  return typeof raw === 'string' ? raw.slice(0, 120) : ''
+}
 
 const email = ref('')
 const message = ref('')
 const phone = ref('')
 const fullname = ref('')
-const subject = ref('')
+const subject = ref(subjectFromQuery())
+
+// Clicking a second service's hire button swaps the query without remounting
+// this component, so the field has to follow it. An empty query is ignored
+// rather than clearing what the visitor has already typed.
+watch(
+  () => route.query.subject,
+  () => {
+    const next = subjectFromQuery()
+    if (next) subject.value = next
+  },
+)
 
 const loading = ref(false)
 

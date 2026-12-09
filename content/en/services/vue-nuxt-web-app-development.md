@@ -321,4 +321,9 @@ faq:
         Netlify, Vercel, Cloudflare Pages, a Node server or static hosting -
         the right choice depends on whether you need server-side rendering,
         where your users are, and what your team already runs.
+    - title: Do you handle the domain, DNS and server setup?
+      answer: >-
+        Yes. Whether it goes on a managed platform or a Linux VPS I provision
+        myself, I can handle the domain, DNS and email records, SSL, deployment
+        and backups. The hosting and domain accounts are opened in your name.
 ---
